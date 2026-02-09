@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue Records</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        .open {
+            background: green;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .progress {
+            background: orange;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .closed {
+            background: gray;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Issue Records</h2>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Issue</th>
+    <th>Description</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Created At</th>
+    <th>Action</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r.name }}</td>
+    <td>{{ r.issue }}</td>
+    <td>{{ r.description }}</td>
+    <td>{{ r.priority }}</td>
+    <td>
+        {% if r.status == "Open" %}
+            <span class="open">Open</span>
+        {% elif r.status == "In Progress" %}
+            <span class="progress">In Progress</span>
+        {% else %}
+            <span class="closed">Closed</span>
+        {% endif %}
+    </td>
+    <td>{{ r.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+    <td>
+        {% if r.status == "Open" %}
+            <a href="/progress/{{ r._id }}">In Progress</a>
+        {% endif %}
+        {% if r.status != "Closed" %}
+            <a href="/close/{{ r._id }}">Close</a>
+        {% endif %}
+        <a href="/delete/{{ r._id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
